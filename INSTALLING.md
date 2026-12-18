@@ -59,7 +59,7 @@ lake --version
 This repository currently pins:
 
 ```text
-leanprover/lean4:v4.31.0
+leanprover/lean4:v4.36.0
 ```
 
 The version is read from `lean-toolchain`. Do not replace it with a different global Lean version.

@@ -124,4 +124,4 @@ lake build
 lake exe zilLeanTests
 ```
 
-Lean remains pinned to `leanprover/lean4:v4.31.0`.
+Lean remains pinned to `leanprover/lean4:v4.36.0`.

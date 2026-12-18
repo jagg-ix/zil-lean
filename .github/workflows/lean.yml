@@ -1,0 +1,49 @@
+name: Lean CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  lean:
+    name: Lean 4.36.0 build and regression suite
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install regression-test dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes python3 sqlite3
+
+      - name: Install Elan
+        run: |
+          curl --fail --location --silent --show-error \
+            https://elan.lean-lang.org/elan-init.sh \
+            --output "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none --no-modify-path
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Verify pinned Lean toolchain
+        run: |
+          test "$(tr -d '\r\n' < lean-toolchain)" = "leanprover/lean4:v4.36.0"
+          lean --version
+          lake --version
+
+      - name: Build Lean package
+        run: lake build
+
+      - name: Run full Lean regression profile
+        run: bin/zil test --profile lean --skip-build
