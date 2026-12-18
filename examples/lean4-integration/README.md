@@ -1,6 +1,6 @@
 # ZIL ⇄ Lean4 integration examples
 
-Graded examples showing the mechanisms by which ZIL models are used within Lean4. Each artifact in `generated/` compiles under the `zil-lean` package (Lean v4.31.0) with `lake env lean <file>`.
+Graded examples showing the mechanisms by which ZIL models are used within Lean4. Each artifact in `generated/` compiles under the `zil-lean` package (Lean v4.36.0) with `lake env lean <file>`.
 
 The artifacts in `generated/` were produced by exporters that were removed with the Clojure runtime (`spec/clojure-removal.md`); they are kept as written. `bin/zil compile` produces a native module from any of the sources that need no library.
 
